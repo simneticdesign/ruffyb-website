@@ -207,10 +207,6 @@ form .btn:hover{background:var(--navy2)}
 form .btn:disabled{opacity:.6;cursor:wait;transform:none}
 form .btn-wa{background:#fff;color:#128c4a;border-color:var(--green);margin-top:12px}
 form .btn-wa:hover{background:#e9f9f0}
-form .btn-send-wa{background:var(--green);color:#fff}
-form .btn-send-wa:hover{background:#178a45}
-form .btn-email{background:#fff;color:var(--navy);border-color:var(--navy);margin-top:12px}
-form .btn-email:hover{background:var(--soft)}
 .form-note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:12px}
 .form-status{display:none;border-radius:9px;padding:13px 15px;font-size:15px;font-weight:600;margin-top:16px}
 .form-status.ok{display:block;background:#e9f9f0;color:#0d6e39;border:1px solid #b7e6c9}
@@ -1082,7 +1078,7 @@ body{overflow-x:clip}
           </div>
           <div class="info-card">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <div><b>Email</b><a class="val" href="mailto:ruffyb7@yahoo.com">ruffyb7@yahoo.com</a></div>
+            <div><b>Email</b><span class="val">ruffyb7@yahoo.com</span></div>
           </div>
           <div class="info-card">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
@@ -1093,12 +1089,16 @@ body{overflow-x:clip}
             <div><b>Chief Executive Officer</b><span>Akinola Rufus</span></div>
           </div>
         </div>
-        <!-- The form hands the visitor's details to WhatsApp (or their email
-             app) already written out, so it works on static hosting with no
-             third-party form service and no activation step. -->
-        <form id="emailForm">
+        <!-- Direct email delivery: submissions are sent straight to
+             ruffyb7@yahoo.com through FormSubmit. WhatsApp is offered as a
+             secondary option below the main send button. -->
+        <form id="emailForm" action="https://formsubmit.co/ruffyb7@yahoo.com" method="POST">
+          <input type="hidden" name="_subject" value="New service request from RUFFYB website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Request a Service</h3>
-          <p>Tell us about your project, then send it straight to us on WhatsApp — or by email to <strong>ruffyb7@yahoo.com</strong> if you prefer.</p>
+          <p>Tell us about your project and send it straight to us by email at <strong>ruffyb7@yahoo.com</strong> — or use WhatsApp below if you prefer.</p>
           <div class="form-row">
             <div class="field"><label for="fName">Your name *</label><input id="fName" name="name" type="text" placeholder="e.g. Adewale Johnson" autocomplete="name" required></div>
             <div class="field"><label for="fContact">Your email or phone *</label><input id="fContact" name="contact" type="text" placeholder="So we can reply to you" autocomplete="email" required></div>
@@ -1118,16 +1118,16 @@ body{overflow-x:clip}
             </div>
           </div>
           <div class="field"><label for="fMsg">Describe the job *</label><textarea id="fMsg" name="message" placeholder="e.g. My distribution board keeps tripping and half the house has no light…" required></textarea></div>
-          <button class="btn btn-send-wa" type="submit" id="sendBtn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
-            Send Request on WhatsApp
+          <button class="btn" type="submit" id="sendBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+            <span id="sendBtnText">Send Request</span>
           </button>
-          <button class="btn btn-email" type="button" id="emailBtn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-            Or Send Request by Email
+          <button class="btn btn-wa" type="button" id="waBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+            Or Send Request on WhatsApp
           </button>
           <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-          <p class="form-note">Your details open already written in WhatsApp or your email app — just press send there. Prefer to talk? Call 0806 929 1688.</p>
+          <p class="form-note">Your request is sent directly to ruffyb7@yahoo.com. Prefer to talk? Call 0806 929 1688.</p>
         </form>
       </div>
 
@@ -1204,7 +1204,7 @@ body{overflow-x:clip}
         <ul class="foot-contact">
           <li>10 Fasheun Street, Lotogbe, Ondo, Ondo State</li>
           <li><a href="tel:+2348069291688" style="min-height:36px;display:inline-block;padding:6px 0">0806 929 1688</a></li>
-          <li><a href="mailto:ruffyb7@yahoo.com" style="min-height:36px;display:inline-block;padding:6px 0">ruffyb7@yahoo.com</a></li>
+          <li style="padding:6px 0">ruffyb7@yahoo.com</li>
           <li>Service area: All Nigeria</li>
         </ul>
       </div>
@@ -1297,10 +1297,10 @@ menuBtn.addEventListener('click', function(){
   menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 });
 
-/* ---------- Contact form: sends via WhatsApp or email ----------
-   No third-party form service: the visitor's details are handed to
-   WhatsApp (or their email app) already written out, so the form works
-   immediately on static hosting with nothing to activate. */
+/* ---------- Contact form: direct email delivery via FormSubmit ----------
+   The main button sends the request straight to ruffyb7@yahoo.com through
+   FormSubmit's AJAX endpoint, staying on this page. WhatsApp is a
+   secondary option. The form's action attribute is the no-JS fallback. */
 var contactForm = document.getElementById('emailForm');
 function formRequestText(){
   var lines = [
@@ -1318,6 +1318,49 @@ function formRequestText(){
 contactForm.addEventListener('submit', function(e){
   e.preventDefault();
   var status = document.getElementById('formStatus');
+  var sendBtn = document.getElementById('sendBtn');
+  var sendBtnText = document.getElementById('sendBtnText');
+  var contact = document.getElementById('fContact').value.trim();
+  var payload = {
+    name: document.getElementById('fName').value.trim(),
+    contact: contact,
+    location: document.getElementById('fLoc').value.trim(),
+    service: document.getElementById('fSvc').value,
+    message: document.getElementById('fMsg').value.trim(),
+    _subject: 'New service request from RUFFYB website',
+    _template: 'table',
+    _captcha: 'false'
+  };
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
+  sendBtn.disabled = true;
+  sendBtnText.textContent = 'Sending…';
+  status.className = 'form-status';
+  status.textContent = '';
+  fetch('https://formsubmit.co/ajax/ruffyb7@yahoo.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Send failed');
+      }
+      status.className = 'form-status ok';
+      status.textContent = 'Thank you — your request has been sent to ruffyb7@yahoo.com. RUFFYB Electrical will get back to you soon.';
+      contactForm.reset();
+    });
+  }).catch(function(){
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(formRequestText());
+    status.className = 'form-status err';
+    status.innerHTML = 'Sorry, the message could not be sent just now. <a href="' + url + '" target="_blank" rel="noopener">Send it on WhatsApp instead (0806 929 1688)</a>.';
+  }).then(function(){
+    sendBtn.disabled = false;
+    sendBtnText.textContent = 'Send Request';
+  });
+});
+document.getElementById('waBtn').addEventListener('click', function(){
+  if (!contactForm.reportValidity()) return;
+  var status = document.getElementById('formStatus');
   var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(formRequestText());
   var win = window.open(url, '_blank', 'noopener');
   if (win) {
@@ -1325,17 +1368,8 @@ contactForm.addEventListener('submit', function(e){
     status.textContent = 'WhatsApp is opening with your request already written — press send in WhatsApp and RUFFYB will receive it straight away.';
   } else {
     status.className = 'form-status err';
-    status.innerHTML = 'Your browser blocked the WhatsApp window. <a href="' + url + '" target="_blank" rel="noopener">Tap here to send your request on WhatsApp</a>, or use the email button above.';
+    status.innerHTML = 'Your browser blocked the WhatsApp window. <a href="' + url + '" target="_blank" rel="noopener">Tap here to send your request on WhatsApp</a>.';
   }
-});
-document.getElementById('emailBtn').addEventListener('click', function(){
-  if (!contactForm.reportValidity()) return;
-  var status = document.getElementById('formStatus');
-  status.className = 'form-status ok';
-  status.textContent = 'Your email app is opening with your request already written to ruffyb7@yahoo.com — press send there to deliver it.';
-  window.location.href = 'mailto:ruffyb7@yahoo.com'
-    + '?subject=' + encodeURIComponent('New service request from RUFFYB website')
-    + '&body=' + encodeURIComponent(formRequestText());
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
